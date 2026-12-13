@@ -6,11 +6,13 @@ import re
 import subprocess
 from pathlib import Path
 
-from bw_legacy.document import Options, build_document
-from bw_legacy.htmldoc import render_html
-from bw_legacy.models import LOGIN, Item, Login, Vault
-from bw_legacy.parse import load_text
-from bw_legacy.pdfdoc import render_pdf
+import pytest
+
+from greatly_exaggerated.document import Options, build_document
+from greatly_exaggerated.htmldoc import render_html
+from greatly_exaggerated.models import LOGIN, Item, Login, Vault
+from greatly_exaggerated.parse import load_text
+from greatly_exaggerated.pdfdoc import render_pdf
 
 SAMPLE = Path(__file__).resolve().parents[1] / "samples" / "sample-bitwarden-export.json"
 ROOT = Path(__file__).resolve().parents[1]
@@ -125,7 +127,7 @@ def test_html_skips_the_same_noise(tmp_path: Path):
 
 
 def test_cli_refuses_encrypted_export(tmp_path: Path):
-    from bw_legacy.cli import main
+    from greatly_exaggerated.cli import main
 
     source = tmp_path / "locked.json"
     source.write_text(
@@ -136,3 +138,14 @@ def test_cli_refuses_encrypted_export(tmp_path: Path):
     code = main([str(source), "-o", str(output), "--quiet"])
     assert code == 2
     assert not output.exists()
+
+
+def test_help_names_greatly_exaggerated(capsys):
+    from greatly_exaggerated.cli import main
+
+    with pytest.raises(SystemExit) as caught:
+        main(["--help"])
+    assert caught.value.code == 0
+    text = capsys.readouterr().out
+    assert text.startswith("usage: greatly-exaggerated ")
+    assert "greatly-exaggerated export.json -o legacy.pdf" in text

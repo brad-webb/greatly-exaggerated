@@ -5,9 +5,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from bw_legacy.document import Options, build_document
-from bw_legacy.parse import load_text
-from bw_legacy.secrets import char_groups, is_grouped, lookalike_hint
+from greatly_exaggerated.document import Options, build_document
+from greatly_exaggerated.parse import load_text
+from greatly_exaggerated.secrets import char_groups, is_grouped, lookalike_hint
 
 SAMPLE = Path(__file__).resolve().parents[1] / "samples" / "sample-bitwarden-export.json"
 
@@ -176,7 +176,7 @@ def test_linked_field_shows_username():
 
 
 def test_no_network_imports():
-    root = Path(__file__).resolve().parents[1] / "src" / "bw_legacy"
+    root = Path(__file__).resolve().parents[1] / "src" / "greatly_exaggerated"
     banned = ("requests", "httpx", "urllib.request", "http.client", "aiohttp", "socket")
     for path in root.rglob("*.py"):
         text = path.read_text(encoding="utf-8")
