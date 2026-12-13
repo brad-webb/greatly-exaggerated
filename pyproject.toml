@@ -20,8 +20,6 @@ Repository = "https://github.com/brad-webb/greatly-exaggerated"
 
 [project.scripts]
 greatly-exaggerated = "greatly_exaggerated.cli:main"
-legacy-print = "greatly_exaggerated.cli:main"
-bw-legacy-print = "greatly_exaggerated.cli:main"
 
 [build-system]
 requires = ["setuptools>=68"]

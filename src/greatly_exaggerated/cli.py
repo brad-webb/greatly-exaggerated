@@ -2,9 +2,6 @@
 
 The program reads a vault export from disk and writes a PDF (and, if you
 ask, an HTML file). It does not open a network connection.
-
-legacy-print and bw-legacy-print are the same entry point, kept so an
-existing install keeps working. Help text uses whichever name was typed.
 """
 
 from __future__ import annotations
@@ -22,6 +19,8 @@ from greatly_exaggerated.htmldoc import render_html
 from greatly_exaggerated.ingest import load_exports
 from greatly_exaggerated.pdfdoc import render_pdf
 from greatly_exaggerated.sources import FORMAT_LIST
+
+PROG = "greatly-exaggerated"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -82,7 +81,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _parser() -> argparse.ArgumentParser:
-    prog = _prog_name()
+    prog = PROG
     parser = argparse.ArgumentParser(
         prog=prog,
         description=(
@@ -194,13 +193,6 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--quiet", action="store_true", help="Do not print the confirmation")
     parser.add_argument("--version", action="version", version=f"{prog} {__version__}")
     return parser
-
-
-def _prog_name() -> str:
-    stem = Path(sys.argv[0]).stem
-    if stem in {"greatly-exaggerated", "legacy-print", "bw-legacy-print"}:
-        return stem
-    return "greatly-exaggerated"
 
 
 if __name__ == "__main__":

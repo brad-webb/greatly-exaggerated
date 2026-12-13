@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import re
 import subprocess
-import sys
 from pathlib import Path
 
 import pytest
@@ -141,26 +140,12 @@ def test_cli_refuses_encrypted_export(tmp_path: Path):
     assert not output.exists()
 
 
-def test_help_names_the_command_that_was_typed(capsys, monkeypatch):
-    monkeypatch.setattr(sys, "argv", ["greatly-exaggerated"])
+def test_help_names_greatly_exaggerated(capsys):
     from greatly_exaggerated.cli import main
 
     with pytest.raises(SystemExit) as caught:
         main(["--help"])
     assert caught.value.code == 0
     text = capsys.readouterr().out
+    assert text.startswith("usage: greatly-exaggerated ")
     assert "greatly-exaggerated export.json -o legacy.pdf" in text
-    assert "legacy-print" not in text
-    assert "bw-legacy-print" not in text
-
-
-def test_old_command_names_still_show_their_own_help(capsys, monkeypatch):
-    from greatly_exaggerated.cli import main
-
-    for command in ("legacy-print", "bw-legacy-print"):
-        monkeypatch.setattr(sys, "argv", [command])
-        with pytest.raises(SystemExit) as caught:
-            main(["--help"])
-        assert caught.value.code == 0
-        text = capsys.readouterr().out
-        assert f"{command} export.json -o legacy.pdf" in text
