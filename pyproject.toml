@@ -1,7 +1,7 @@
 [project]
-name = "bw-legacy-print"
+name = "greatly-exaggerated"
 version = "1.1.0"
-description = "Turn a password-manager export into a compact paper legacy document"
+description = "Turn a password-manager export into a compact printed document for a legacy envelope"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
@@ -15,12 +15,13 @@ dependencies = [
 dev = ["pytest>=7"]
 
 [project.urls]
-Homepage = "https://github.com/brad-webb/legacy-bitwarden"
-Repository = "https://github.com/brad-webb/legacy-bitwarden"
+Homepage = "https://github.com/brad-webb/greatly-exaggerated"
+Repository = "https://github.com/brad-webb/greatly-exaggerated"
 
 [project.scripts]
-legacy-print = "bw_legacy.cli:main"
-bw-legacy-print = "bw_legacy.cli:main"
+greatly-exaggerated = "greatly_exaggerated.cli:main"
+legacy-print = "greatly_exaggerated.cli:main"
+bw-legacy-print = "greatly_exaggerated.cli:main"
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -30,7 +31,7 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools.package-data]
-bw_legacy = ["fonts/*"]
+greatly_exaggerated = ["fonts/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

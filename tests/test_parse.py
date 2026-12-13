@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from bw_legacy.errors import ExportError
-from bw_legacy.models import CARD, IDENTITY, LOGIN, NOTE, SSH
-from bw_legacy.parse import load_text
+from greatly_exaggerated.errors import ExportError
+from greatly_exaggerated.models import CARD, IDENTITY, LOGIN, NOTE, SSH
+from greatly_exaggerated.parse import load_text
 
 SAMPLE = Path(__file__).resolve().parents[1] / "samples" / "sample-bitwarden-export.json"
 SENTINEL_ID = "11111111-2222-3333-4444-555555555555"

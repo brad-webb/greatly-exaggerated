@@ -4,13 +4,16 @@ from __future__ import annotations
 
 import re
 import subprocess
+import sys
 from pathlib import Path
 
-from bw_legacy.document import Options, build_document
-from bw_legacy.htmldoc import render_html
-from bw_legacy.models import LOGIN, Item, Login, Vault
-from bw_legacy.parse import load_text
-from bw_legacy.pdfdoc import render_pdf
+import pytest
+
+from greatly_exaggerated.document import Options, build_document
+from greatly_exaggerated.htmldoc import render_html
+from greatly_exaggerated.models import LOGIN, Item, Login, Vault
+from greatly_exaggerated.parse import load_text
+from greatly_exaggerated.pdfdoc import render_pdf
 
 SAMPLE = Path(__file__).resolve().parents[1] / "samples" / "sample-bitwarden-export.json"
 ROOT = Path(__file__).resolve().parents[1]
@@ -125,7 +128,7 @@ def test_html_skips_the_same_noise(tmp_path: Path):
 
 
 def test_cli_refuses_encrypted_export(tmp_path: Path):
-    from bw_legacy.cli import main
+    from greatly_exaggerated.cli import main
 
     source = tmp_path / "locked.json"
     source.write_text(
@@ -136,3 +139,28 @@ def test_cli_refuses_encrypted_export(tmp_path: Path):
     code = main([str(source), "-o", str(output), "--quiet"])
     assert code == 2
     assert not output.exists()
+
+
+def test_help_names_the_command_that_was_typed(capsys, monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["greatly-exaggerated"])
+    from greatly_exaggerated.cli import main
+
+    with pytest.raises(SystemExit) as caught:
+        main(["--help"])
+    assert caught.value.code == 0
+    text = capsys.readouterr().out
+    assert "greatly-exaggerated export.json -o legacy.pdf" in text
+    assert "legacy-print" not in text
+    assert "bw-legacy-print" not in text
+
+
+def test_old_command_names_still_show_their_own_help(capsys, monkeypatch):
+    from greatly_exaggerated.cli import main
+
+    for command in ("legacy-print", "bw-legacy-print"):
+        monkeypatch.setattr(sys, "argv", [command])
+        with pytest.raises(SystemExit) as caught:
+            main(["--help"])
+        assert caught.value.code == 0
+        text = capsys.readouterr().out
+        assert f"{command} export.json -o legacy.pdf" in text

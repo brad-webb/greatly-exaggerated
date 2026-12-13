@@ -9,11 +9,11 @@ from pathlib import Path
 
 import pytest
 
-from bw_legacy.document import Options, build_document
-from bw_legacy.errors import ExportError
-from bw_legacy.ingest import load_export, load_exports
-from bw_legacy.models import CARD, IDENTITY, LOGIN, NOTE, SSH
-from bw_legacy.pdfdoc import render_pdf
+from greatly_exaggerated.document import Options, build_document
+from greatly_exaggerated.errors import ExportError
+from greatly_exaggerated.ingest import load_export, load_exports
+from greatly_exaggerated.models import CARD, IDENTITY, LOGIN, NOTE, SSH
+from greatly_exaggerated.pdfdoc import render_pdf
 
 ROOT = Path(__file__).resolve().parents[1]
 FORMATS = ROOT / "samples" / "formats"
